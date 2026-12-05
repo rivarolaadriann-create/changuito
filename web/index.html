@@ -61,7 +61,7 @@ table{border-collapse:collapse;width:100%}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
-input[type=search],input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px;width:100%}
+input[type=search],input[type=number],input[type=email],input.code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px;width:100%}
 input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 button{min-height:44px;border-radius:6px;border:1px solid var(--ink);background:var(--bg);padding:8px 14px;cursor:pointer;font-weight:600}
 button:hover{background:var(--panel)}
@@ -83,7 +83,7 @@ button.x{border:0;background:none;min-width:40px;padding:0;color:var(--mut);font
 .res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;font-weight:400;font-size:15px;line-height:1.3}
 .res small{color:var(--mut)}
 .tog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;cursor:pointer}
-.tog input{width:22px;height:22px;accent-color:var(--red)}
+.tog input{width:22px;height:22px;accent-color:var(--red);flex:none}
 .pp th,.pp td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:14px;white-space:nowrap}
 .pp th:first-child,.pp td:first-child{text-align:left;white-space:normal;min-width:12em}
 .pp thead th{font-weight:600;color:var(--mut)}
@@ -114,21 +114,41 @@ a{color:inherit}
 @media(max-width:600px){.glos dl{grid-template-columns:minmax(0,1fr)}.glos dd{margin-bottom:6px}}
 .old{color:var(--red);font-weight:600}
 #setup{scroll-margin-top:12px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.acct{flex:none}
+.acct button{min-height:40px;font-size:15px;display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.acct small{font-weight:400;color:var(--mut);font-size:12px;max-width:22ch;overflow:hidden;text-overflow:ellipsis}
+dialog{border:0;border-radius:12px;padding:0;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg{padding:22px 22px 18px;position:relative}
+.dlg h2{margin:0 0 6px;padding-right:36px}
+.dlg .close{position:absolute;top:10px;right:10px}
+.trust{background:var(--yel);color:var(--yink);border-radius:8px;padding:12px 14px;margin:14px 0 6px;font-size:15px;line-height:1.45}
+.trust ul{margin:6px 0 0;padding-left:1.1em}.trust li{margin:3px 0}
+.field{display:block;margin:12px 0 0;font-weight:600;font-size:15px}
+.field input{display:block;margin-top:4px}
+input.code{font:800 30px Archivo,sans-serif;letter-spacing:.35em;text-align:center}
+.tog span{line-height:1.35}
+.err{color:var(--red);font-size:14px;min-height:1.4em;margin:8px 0 0;font-weight:600}
+button.link{border:0;background:none;text-decoration:underline;font-weight:400;padding:0 6px}
+button.danger{color:var(--red)}
+.hint .acts{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols .panel:nth-child(2){grid-row:span 2}}
 @media(max-width:700px){.vg,.cols{grid-template-columns:minmax(0,1fr)}.cols .panel:nth-child(2){grid-row:auto}}
-@media(max-width:600px){header.band{padding-top:18px;padding-bottom:16px}h1{font-size:27px}#dataline{font-size:14px}.hint p{font-size:15px;line-height:1.45}.hint .btn{min-height:40px;padding:6px 14px}.wk td{min-width:80px}.cell{padding:4px 5px}.cell .num{font-size:17px}.cell small{font-size:12px}.pr thead{display:none}.pr tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.pr td{border:0;padding:2px 0}}
+@media(max-width:600px){.top{flex-direction:column-reverse;gap:10px}.acct{align-self:flex-end}.dlg{padding:18px 16px 14px}header.band{padding-top:18px;padding-bottom:16px}h1{font-size:27px}#dataline{font-size:14px}.hint p{font-size:15px;line-height:1.45}.hint .btn{min-height:40px;padding:6px 14px}.wk td{min-width:80px}.cell{padding:4px 5px}.cell .num{font-size:17px}.cell small{font-size:12px}.pr thead{display:none}.pr tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.pr td{border:0;padding:2px 0}}
 @media(prefers-reduced-motion:no-preference){.cell.best{animation:pop .5s ease-out}@keyframes pop{from{transform:scale(.9)}to{transform:scale(1)}}}
 </style>
 </head>
 <body>
-<header class="band"><div class="in">
- <h1>¿Dónde, qué día y con qué tarjeta conviene hacer la compra?</h1>
- <p class="sub" id="dataline">Cargando precios oficiales…</p>
+<header class="band"><div class="in top">
+ <div><h1>¿Dónde, qué día y con qué tarjeta conviene hacer la compra?</h1>
+ <p class="sub" id="dataline">Cargando precios oficiales…</p></div>
+ <div class="acct" id="acct" hidden></div>
 </div></header>
 
 <div class="band hint" id="hint" hidden><div class="in">
- <p><b>Esto es un ejemplo.</b> Usamos una compra típica y cuatro bancos comunes. Marcá tus bancos y armá tu lista: la cuenta se rehace sola y queda guardada en este teléfono.</p>
- <a class="btn" href="#setup" id="go">Armar mi compra</a>
+ <p id="hintp"><b>Esto es un ejemplo.</b> Usamos una compra típica y cuatro bancos comunes. Marcá tus bancos y armá tu lista: la cuenta se rehace sola y queda guardada en este teléfono.</p>
+ <div class="acts"><button class="pri" data-cuenta id="hintc" hidden>Crear mi cuenta gratis</button><a class="btn" href="#setup" id="go">Armar mi compra</a></div>
 </div></div>
 
 <section class="band verdict" aria-live="polite"><div class="in vg">
@@ -167,7 +187,8 @@ a{color:inherit}
   <div class="chips" id="banks"></div>
   <label class="tog"><input type="checkbox" id="modo"> Pago con QR desde la app de mi banco o MODO</label>
   <label class="tog"><input type="checkbox" id="gond"> Contar las ofertas de góndola</label>
-  <p class="note">Nunca te pedimos números de tarjeta.</p>
+  <p class="note">Tus bancos se usan solo para calcular tus promos. Nunca te pedimos números de tarjeta, claves ni saldos. <a href="privacidad.html">Cómo cuidamos tus datos</a></p>
+  <p class="note" id="banksave"></p>
  </div>
 </div>
 </div></section>
@@ -202,8 +223,11 @@ a{color:inherit}
 
 <footer class="band" style="padding-top:0"><div class="in">
  <details><summary>Copia de seguridad de tu lista</summary><textarea id="bk" aria-label="Tus datos en texto"></textarea><div class="row"><button id="cp">Copiar</button><button id="ld">Cargar lo pegado</button><span class="toast" id="toast"></span></div></details>
- <p class="note" id="legal">Precios: SEPA, Secretaría de Comercio de la Nación, licencia CC BY 4.0. Son los que informan las cadenas y pueden diferir de la góndola. Promos: bases publicadas por MODO y carga propia; confirmalas en la app de tu banco. No estamos afiliados a ningún súper ni banco. Los datos son orientativos y no son asesoramiento financiero.</p>
+ <p class="note" id="legal">Precios: SEPA, Secretaría de Comercio de la Nación, licencia CC BY 4.0. Son los que informan las cadenas y pueden diferir de la góndola. Promos: bases publicadas por MODO y carga propia; confirmalas en la app de tu banco. No estamos afiliados a ningún súper ni banco. Los datos son orientativos y no son asesoramiento financiero. <a href="privacidad.html">Privacidad</a>.</p>
 </div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgt"><div class="dlg" id="dlgc"></div></dialog>
+<script src="config.js"></script>
 
 <script>
 {
@@ -219,7 +243,11 @@ const DEF={stores:['carrefour_hiper','disco','vea','laanonima'],banks:['bancor',
 let S,D=null,PR=[],P=new Map(),T=new Map(),near={},here=null;
 const clone=o=>JSON.parse(JSON.stringify(o));
 try{S=Object.assign(clone(DEF),JSON.parse(localStorage.getItem('changuito')||'null')||{})}catch(e){S=clone(DEF)}
-const save=()=>{try{localStorage.setItem('changuito',JSON.stringify(S))}catch(e){}$('bk').value=JSON.stringify(S)};
+const CFG=window.CHANGUITO||{};
+const CUENTAS=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
+const VPRIV='2026-12-05';
+let sb=null,user=null,perfilListo=false,syncT=null,pendEmail='',estadoTxt='';
+const save=()=>{try{localStorage.setItem('changuito',JSON.stringify(S))}catch(e){}$('bk').value=JSON.stringify(S);if(user&&perfilListo){clearTimeout(syncT);syncT=setTimeout(subir,1200)}};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const tc=s=>{s=String(s||'').trim();return s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s.(/-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):s};
 const nice=s=>{s=String(s||'').toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1)};
@@ -336,14 +364,151 @@ function search(q){
  const out=[];for(const p of D.productos){const t=norm(p.d+' '+p.m);if(w.every(x=>t.includes(x))){out.push(p);if(out.length>=30)break}}
  $('res').innerHTML=out.map(p=>{const v=Object.values(p.p);return `<li><button data-add="${esc(p.e)}">${esc(nice(p.d))}<br><small>${esc(nice(p.m))} · desde ${esc(fmt(Math.min(...v)))} · en ${v.length} súpers</small></button></li>`}).join('')||'<li class="note" style="padding:8px">No encontramos ese producto en los súpers de Córdoba.</li>';
 }
+
+// ---------- Cuentas (opcional: solo si config.js tiene los datos de Supabase) ----------
+const fila=()=>({user_id:user.id,bancos:S.banks,supers:S.stores,lista:S.items,usado:S.usado,pago_qr:!!S.modo,ofertas_gondola:!!S.gond,avisos:!!S.avisos,acepto_privacidad:S.acepto,version_privacidad:S.vpriv||VPRIV,actualizado:new Date().toISOString()});
+function estadoCuenta(t){estadoTxt=t;const c=document.getElementById('cstate');if(c)c.textContent=t;if(user)$('banksave').innerHTML=`<span class="st ok">${esc(t)}</span>`}
+function cuentaUI(){
+ if(!sb)return;const a=$('acct');a.hidden=false;
+ a.innerHTML=user?`<button data-cuenta>Tu cuenta<small>${esc(user.email||'')}</small></button>`:'<button data-cuenta>Entrar o crear cuenta</button>';
+ if(user)estadoCuenta(estadoTxt||'Guardado en tu cuenta');else $('banksave').innerHTML='<button class="link" data-cuenta style="padding:0">Guardá tus bancos en tu cuenta</button> y velos en cualquier teléfono.';
+}
+const TRUST=`<div class="trust"><b>Qué guardamos y para qué</b><ul>
+ <li>Tu email, tus bancos y billeteras, tus súpers y tu lista.</li>
+ <li>Los usamos <b>solo para calcular tus promos</b> y, si querés, avisarte cuando empieza una.</li>
+ <li><b>Nunca</b> te pedimos números de tarjeta, claves, saldos ni movimientos.</li>
+ <li><b>No vendemos ni compartimos</b> tus datos con bancos, súpers ni nadie.</li>
+ <li>Podés descargar o borrar todo cuando quieras.</li></ul></div>`;
+function dlg(modo,msg=''){
+ let h='<button class="x close" data-cerrar aria-label="Cerrar">×</button>';
+ if(modo==='entrar'||modo==='consent'){
+  const e=modo==='entrar';
+  h+=`<h2 id="dlgt">${e?'Guardá tus bancos y tu lista':'Antes de seguir'}</h2>
+  <p class="note" style="margin:0">${e?'Con una cuenta gratis ves tus promos en cualquier teléfono o computadora. No hace falta contraseña: te mandamos un código por email.':'Para guardar tus datos en tu cuenta necesitamos que aceptes cómo los cuidamos.'}</p>${TRUST}
+  ${e?`<label class="field" for="em">Tu email<input type="email" id="em" autocomplete="email" placeholder="nombre@ejemplo.com" value="${esc(pendEmail)}"></label>`:''}
+  <label class="tog"><input type="checkbox" id="acepto"> <span>Leí y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a></span></label>
+  <label class="tog"><input type="checkbox" id="avisos"${S.avisos?' checked':''}> <span>Avisame por email cuando empiece una promo de mis bancos <small class="note">(opcional)</small></span></label>
+  <p class="err" id="derr" role="alert"></p>
+  <div class="row" style="margin-top:2px">${e?'<button class="pri" data-enviar>Mandarme el código</button>'+(CFG.google?'<button data-google>Entrar con Google</button>':''):'<button class="pri" data-aceptar>Aceptar y guardar</button>'}<button class="link" data-cerrar>${e?'Seguir sin cuenta':'Ahora no'}</button></div>`;
+ }else if(modo==='codigo'){
+  h+=`<h2 id="dlgt">Revisá tu email</h2><p style="margin:0">Te mandamos un código a <b>${esc(pendEmail)}</b>. Escribilo acá, o tocá el enlace que viene en el email.</p>
+  <label class="field" for="cod">Código<input id="cod" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="······"></label>
+  <p class="err" id="derr" role="alert"></p>
+  <div class="row" style="margin-top:2px"><button class="pri" data-verificar>Entrar</button><button class="link" data-otro>Usar otro email</button></div>
+  <p class="note">¿No llegó? Fijate en «Spam» o «Promociones». Puede tardar un minuto.</p>`;
+ }else if(modo==='cuenta'){
+  h+=`<h2 id="dlgt">Tu cuenta</h2><p style="margin:0;font-weight:600">${esc(user?.email||'')}</p><p class="note" id="cstate" style="margin:2px 0 0">${esc(estadoTxt)}</p>
+  <label class="tog"><input type="checkbox" id="avisos2"${S.avisos?' checked':''}> <span>Avisame por email cuando empiece una promo de mis bancos</span></label>
+  <div class="row"><button data-descargar>Descargar mis datos</button><button data-salir>Cerrar sesión</button></div>
+  <div class="row"><button class="link danger" data-borrar style="padding:0">Borrar mi cuenta y todos mis datos</button></div>
+  <p class="note">Tus datos se usan solo para calcular tus promos. <a href="privacidad.html" target="_blank">Política de privacidad</a></p>
+  <p class="err" id="derr" role="alert"></p>`;
+ }else{
+  h+=`<h2 id="dlgt">Listo</h2><p>${esc(msg)}</p><div class="row"><button class="pri" data-cerrar>Cerrar</button></div>`;msg='';
+ }
+ $('dlgc').innerHTML=h;const d=$('dlg');if(!d.open)d.showModal();
+ if(msg)$('derr').textContent=msg;
+ document.querySelector('#dlgc #em,#dlgc #cod')?.focus();
+}
+const err=t=>{$('derr').textContent=t};
+const ocupado=(sel,txt)=>{const b=document.querySelector(sel);if(b){b.disabled=!!txt;if(txt){b.dataset.t??=b.textContent;b.textContent=txt}else if(b.dataset.t)b.textContent=b.dataset.t}};
+const consentir=()=>{S.acepto=new Date().toISOString();S.vpriv=VPRIV;S.avisos=$('avisos').checked;save()};
+async function enviar(){
+ const em=$('em').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err('Revisá el email: parece que le falta algo.');$('em').focus();return}
+ if(!$('acepto').checked){err('Para crear tu cuenta tenés que aceptar la política de privacidad.');return}
+ consentir();pendEmail=em;ocupado('[data-enviar]','Mandando…');
+ const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname,data:{acepto_privacidad:S.acepto,version_privacidad:VPRIV,avisos:!!S.avisos}}});
+ if(error){ocupado('[data-enviar]');err(error.status===429?'Pediste muchos códigos seguidos. Esperá un minuto y probá de nuevo.':'No pudimos mandar el código. Revisá tu conexión y probá de nuevo.');return}
+ dlg('codigo');
+}
+async function verificar(){
+ const t=$('cod').value.replace(/\D/g,'');
+ if(t.length<6){err('El código tiene 6 números.');$('cod').focus();return}
+ ocupado('[data-verificar]','Entrando…');
+ const {error}=await sb.auth.verifyOtp({email:pendEmail,token:t,type:'email'});
+ if(error){ocupado('[data-verificar]');err('Ese código no sirve o ya venció. Revisalo o pedí otro.');return}
+ $('dlg').close();
+}
+async function conGoogle(){
+ if(!$('acepto').checked){err('Para crear tu cuenta tenés que aceptar la política de privacidad.');return}
+ consentir();const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+ if(error)err('No pudimos abrir Google. Probá con tu email.');
+}
+async function cargarPerfil(){
+ perfilListo=false;estadoCuenta('Trayendo tus datos…');
+ const {data,error}=await sb.from('perfiles').select('*').eq('user_id',user.id).maybeSingle();
+ if(error){estadoCuenta('No pudimos traer tus datos: seguís con los de este teléfono.');return}
+ if(data){
+  S=Object.assign(clone(DEF),{stores:data.supers?.length?data.supers:DEF.stores,banks:data.bancos||[],items:Array.isArray(data.lista)?data.lista:[],usado:data.usado||{},modo:data.pago_qr,gond:data.ofertas_gondola,avisos:data.avisos,acepto:data.acepto_privacidad,vpriv:data.version_privacidad,guia:false});
+  save();if(D){renderSetup();compute()}
+  if(data.version_privacidad!==VPRIV){dlg('consent');return}
+  perfilListo=true;estadoCuenta('Guardado en tu cuenta');
+ }else{
+  const md=user.user_metadata||{};
+  if(md.acepto_privacidad&&md.version_privacidad===VPRIV&&S.vpriv!==VPRIV){S.acepto=md.acepto_privacidad;S.vpriv=md.version_privacidad;S.avisos=!!md.avisos}
+  if(!S.acepto||S.vpriv!==VPRIV){dlg('consent');return}
+  perfilListo=true;await subir();
+ }
+}
+async function subir(){
+ clearTimeout(syncT);if(!sb||!user||!perfilListo||!S.acepto)return;
+ estadoCuenta('Guardando…');
+ const {error}=await sb.from('perfiles').upsert(fila());
+ estadoCuenta(error?'No se pudo guardar en tu cuenta: quedó en este teléfono.':'Guardado en tu cuenta');
+}
+async function descargar(){
+ const {data}=await sb.from('perfiles').select('*').eq('user_id',user.id).maybeSingle();
+ const datos={email:user.email,cuenta_creada:user.created_at,datos_guardados:data||fila(),descargado:new Date().toISOString()};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(datos,null,2)],{type:'application/json'}));a.download='mis-datos-changuito.json';document.body.append(a);a.click();a.remove();
+}
+function limpiarLocal(msg){
+ clearTimeout(syncT);perfilListo=false;user=null;estadoTxt='';
+ try{localStorage.removeItem('changuito')}catch(e){}
+ S=clone(DEF);S.guia=false;save();renderSetup();compute();cuentaUI();dlg('aviso',msg);
+}
+async function salir(){
+ await sb.auth.signOut().catch(()=>{});
+ limpiarLocal('Cerraste sesión y borramos tus datos de este teléfono. Siguen guardados en tu cuenta.');
+}
+async function borrarCuenta(){
+ if(!confirm('¿Borrar tu cuenta y todos tus datos? No se puede deshacer.'))return;
+ ocupado('[data-borrar]','Borrando…');
+ const {error}=await sb.rpc('borrar_mi_cuenta');
+ if(error){ocupado('[data-borrar]');err('No pudimos borrar la cuenta. Probá de nuevo o escribinos.');return}
+ await sb.auth.signOut({scope:'local'}).catch(()=>{});
+ limpiarLocal('Tu cuenta y todos tus datos se borraron.');
+}
+function iniciarCuentas(){
+ if(!window.supabase)return;
+ sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storageKey:'changuito-sesion'}});
+ sb.auth.onAuthStateChange((ev,session)=>{
+  const antes=user?.id;user=session?.user||null;
+  if(!user){perfilListo=false}else if(user.id!==antes){guiaOff();setTimeout(cargarPerfil,0)}
+  cuentaUI();
+ });
+ cuentaUI();
+}
+if(CUENTAS){const sc=document.createElement('script');sc.src='vendor/supabase-2.120.0.js';sc.onload=iniciarCuentas;document.head.append(sc);$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()})}
 const guiaOff=()=>{if(S.guia){S.guia=false;$('hint').hidden=true}};
 const all=()=>{guiaOff();save();compute()};
 document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
  if(ds.store){if(t.checked){if(stores().length>=4){t.checked=false;$('geomsg').textContent='Máximo 4: sacá uno primero.';return}S.stores=[...S.stores.filter(s=>T.has(s)),ds.store]}else S.stores=S.stores.filter(s=>s!==ds.store);renderPromos();all()}
  else if(ds.bank){S.banks=t.checked?[...S.banks,ds.bank]:S.banks.filter(b=>b!==ds.bank);renderPromos();all()}
- else if(t.id==='modo'){S.modo=t.checked;all()}else if(t.id==='gond'){S.gond=t.checked;all()}});
+ else if(t.id==='avisos2'){S.avisos=t.checked;save()}else if(t.id==='modo'){S.modo=t.checked;all()}else if(t.id==='gond'){S.gond=t.checked;all()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='em'){e.preventDefault();enviar()}else if(e.target.id==='cod'){e.preventDefault();verificar()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')search(t.value);else if(t.dataset.us){if(+t.value>0)S.usado[t.dataset.us]=+t.value;else delete S.usado[t.dataset.us];all()}});
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#setup"]')){guiaOff();save()}const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+ if(ds.cuenta!=null){if(!sb)return;guiaOff();save();dlg(user?'cuenta':'entrar');return}
+ if(ds.cerrar!=null){$('dlg').close();return}
+ if(ds.enviar!=null)return enviar();
+ if(ds.verificar!=null)return verificar();
+ if(ds.google!=null)return conGoogle();
+ if(ds.otro!=null)return dlg('entrar');
+ if(ds.aceptar!=null){if(!$('acepto').checked)return err('Para guardar tus datos tenés que aceptar la política de privacidad.');consentir();$('dlg').close();perfilListo=true;return subir()}
+ if(ds.descargar!=null)return descargar();
+ if(ds.salir!=null)return salir();
+ if(ds.borrar!=null)return borrarCuenta();
  if(ds.add){const ex=S.items.find(i=>i.e===ds.add);if(ex)ex.q++;else S.items.push({e:ds.add,q:1});$('q').value='';$('res').innerHTML='';renderItems();all();$('q').focus()}
  else if(ds.dq!=null){const it=S.items[+ds.dq];it.q=Math.max(1,it.q+ +ds.v);renderItems();all()}
  else if(ds.del!=null){S.items.splice(+ds.del,1);renderItems();all()}
@@ -367,7 +532,7 @@ async function getJSON(url,label){
   const f=(D.fecha||'').split('-').reverse().join('/');
   const dias=Math.floor((new Date(ymd(today)+'T00:00')-new Date((D.fecha||ymd(today))+'T00:00'))/864e5);
   $('dataline').innerHTML=esc(`Precios oficiales del ${f} · ${D.productos.length.toLocaleString('es-AR')} productos · ${D.tiendas.reduce((a,t)=>a+t.sucursales.length,0)} sucursales de ${D.region} · promos revisadas el ${(pro.actualizado||'').split('-').reverse().join('/')}`)+(dias>3?` <span class="old">Ojo: los precios son de hace ${dias} días, pueden haber cambiado.</span>`:'');
-  if(S.guia)$('hint').hidden=false;
+  if(S.guia&&!user){$('hint').hidden=false;if(CUENTAS){$('hintp').innerHTML='<b>Esto es un ejemplo.</b> Creá tu cuenta gratis y marcá tus bancos: guardamos tu lista para que veas tus promos en el teléfono y en la compu. Tus datos se usan solo para calcular tus promos.';$('hintc').hidden=false;$('go').textContent='Probar sin cuenta'}}
   renderSetup();save();compute();
  }catch(err){$('dataline').textContent='No pudimos cargar los precios. Probá de nuevo en un rato.';$('vtxt').textContent='Sin datos por ahora.'}
 })();

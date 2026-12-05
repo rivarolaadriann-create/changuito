@@ -1,6 +1,7 @@
 // Modo sin conexión: siempre intenta la red (datos del día) y, si no hay, usa la última copia guardada.
-const CACHE = 'changuito-v1';
-const BASE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'data/promos.json', 'data/precios.json'];
+const CACHE = 'changuito-v2';
+const BASE = ['./', 'index.html', 'config.js', 'privacidad.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
+  'data/promos.json', 'data/precios.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).catch(() => {}));
   self.skipWaiting();

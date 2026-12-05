@@ -1,0 +1,10 @@
+<!-- Pegar en Supabase → Authentication → Emails, en «Magic Link» y en «Confirm signup».
+     Asunto sugerido: Tu código para entrar a Changuito -->
+<div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;color:#16130f">
+  <h2 style="margin:0 0 12px">Tu código para entrar a Changuito</h2>
+  <p style="margin:0 0 8px">Escribilo en la app:</p>
+  <p style="font-size:34px;font-weight:bold;letter-spacing:8px;background:#ffd60a;padding:12px 16px;display:inline-block;border-radius:6px;margin:0 0 16px">{{ .Token }}</p>
+  <p style="margin:0 0 16px">O tocá este enlace: <a href="{{ .ConfirmationURL }}">entrar a Changuito</a>.</p>
+  <p style="font-size:13px;color:#5f5a52">Si no lo pediste, ignorá este email: nadie puede entrar sin el código.
+  Changuito nunca te va a pedir números de tarjeta ni claves del banco.</p>
+</div>

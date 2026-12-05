@@ -22,7 +22,7 @@ promos_manual.json (equipo)     ────────────────
   Se instala en el celular como una app (`manifest.webmanifest` e íconos), abre sin conexión con los últimos datos
   bajados (`sw.js`), comparte el resultado por WhatsApp y, si la persona lo permite, muestra la sucursal más cercana
   con un enlace al mapa. La ubicación se usa solo en el teléfono: no se guarda ni se envía a ningún lado.
-  Avisa si los precios tienen más de 3 días.
+  Avisa si los precios tienen más de 3 días. Las cuentas son opcionales (ver abajo).
 
 ## Correrlo
 
@@ -42,6 +42,35 @@ Otra ciudad: `LAT=-32.95 LON=-60.65 RADIO_KM=12 bash pipeline/actualizar.sh` (Ro
 
 Costo: cero mientras el repositorio sea público. Con dominio propio, solo el dominio.
 
+## Cuentas de usuario (opcional)
+
+Sin configurar nada, la app funciona sin cuentas y todo queda en el teléfono de cada persona. Para que la gente pueda
+crear una cuenta y ver sus bancos y su lista en cualquier dispositivo, se usa [Supabase](https://supabase.com) (gratis
+hasta 50.000 usuarios activos por mes). Se entra con un código que llega por email, sin contraseña, o con Google.
+
+1. Crear un proyecto en Supabase, en la región **South America (São Paulo)**.
+2. *SQL Editor*: pegar `supabase/esquema.sql` y ejecutarlo. Crea la tabla `perfiles` con reglas para que cada
+   persona solo pueda ver, cambiar o borrar lo suyo, y la función para borrar la cuenta desde la app.
+3. *Authentication → URL Configuration*: en *Site URL* poner la dirección de la app (por ejemplo
+   `https://usuario.github.io/changuito/`) y agregarla también en *Redirect URLs*.
+4. *Authentication → Emails*: pegar `supabase/email_codigo.html` en las plantillas «Magic Link» y «Confirm signup»,
+   con el asunto «Tu código para entrar a Changuito».
+5. Envío de emails: el servicio que trae Supabase manda muy pocos por hora y sirve solo para probar. Antes de
+   lanzar, configurar un SMTP propio (*Authentication → SMTP Settings*), por ejemplo Resend o Brevo, con un dominio propio.
+6. Opcional, Google: *Authentication → Providers → Google*, con un cliente OAuth de Google Cloud. Después poner
+   `google: true` en `web/config.js`.
+7. Completar `web/config.js`: la URL del proyecto y la «anon public key» (*Project Settings → API*), y los datos de
+   quien responde por los datos personales (`responsable`, `contacto`), que aparecen en `web/privacidad.html`.
+   La «anon key» es pública por diseño; la «service_role» no se pone nunca en la página.
+
+Qué se guarda: email, bancos y billeteras elegidos, súpers, lista, lo usado de cada tope, si quiere avisos y cuándo
+aceptó la política. Nunca números de tarjeta, claves, saldos ni movimientos. La persona puede descargar sus datos,
+cerrar sesión (se borran del teléfono) y borrar la cuenta desde «Tu cuenta». Si cambia la versión de la política
+(`VPRIV` en `index.html`), se le pide aceptarla de nuevo.
+
+Antes de abrir las cuentas al público: inscribir la base de datos en el Registro Nacional de Bases de Datos de la
+Agencia de Acceso a la Información Pública (Ley 25.326) y hacer revisar `web/privacidad.html` por un abogado.
+
 ## Límites conocidos
 
 - SEPA refleja lo que informan las cadenas; puede diferir de la góndola. Cordiez, Super Mami y Libertad no aparecían en el
@@ -57,3 +86,4 @@ Costo: cero mientras el repositorio sea público. Con dominio propio, solo el do
 
 No afiliado a ningún supermercado, banco ni a MODO. Datos orientativos; no es asesoramiento financiero.
 Fuente de precios: SEPA, Secretaría de Comercio de la Nación (CC BY 4.0).
+`web/vendor/supabase-2.120.0.js`: cliente de Supabase, licencia MIT (`web/vendor/LICENSE-supabase-js.txt`).
