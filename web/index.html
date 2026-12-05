@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changuito Córdoba</title>
+<meta name="description" content="Dónde, qué día y con qué tarjeta conviene hacer la compra del súper en Córdoba, con precios oficiales y promos bancarias.">
+<meta name="theme-color" content="#ffd60a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday money tool, plain words for anyone
+   IDEA the weekly supermarket flyer: yellow price field, red promo stamps, a receipt with the total
+   PICTURE the week grid (days x supermarkets) with the net total per cell, shaded by savings, winner outlined
+   COLOUR white ground, ink, flyer yellow #ffd60a field, promo red #d7261e accent; night #121212
+   TYPE Archivo condensed 800 for prices and titles + Inter for text
+   LAYOUT title and data line; yellow verdict; grid; split plan; setup in three panels; product prices; promos; notes */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#16130f,#f3f1ec);--mut:light-dark(#5f5a52,#aaa59c);--line:light-dark(#e4e0d8,#2e2c29);--yel:light-dark(#ffd60a,#3a3000);--yink:light-dark(#16130f,#ffe25a);--red:light-dark(#d7261e,#ff5a4f);--panel:light-dark(#faf8f3,#1b1a18);--ok:light-dark(#0f7b3e,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3,.big,.num{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:80%}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance;font-weight:800}
+h2{font-size:26px;line-height:1.1;margin:0 0 6px;font-weight:800}
+h3{font-size:20px;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mut);margin:6px 0 0;max-width:72ch}
+.verdict{background:var(--yel);color:var(--yink)}
+.vg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.big{font-size:clamp(52px,9vw,96px);line-height:.95;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.vtxt{font-size:19px;line-height:1.4;margin:10px 0 0;max-width:46ch}
+.vtxt b{font-weight:600}
+.stamp{display:inline-block;background:var(--red);color:#fff;font:800 15px Archivo,sans-serif;font-stretch:85%;padding:3px 10px;border-radius:4px;transform:rotate(-2deg);margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;border-top:2px solid currentColor;padding-top:12px}
+.facts span{display:block;font-size:13px}
+.facts strong{font:800 26px Archivo,sans-serif;font-stretch:80%;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.wk th,.wk td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:right}
+.wk thead th{font-weight:600;font-size:14px;vertical-align:bottom}
+.wk tbody th{text-align:left;font-weight:600;white-space:nowrap;font-size:15px}
+.wk tbody th small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.wk td{min-width:96px}
+.cell{border-radius:6px;padding:6px 8px;background:color-mix(in srgb,var(--red) calc(var(--h)*100%),transparent)}
+.cell .num{font-size:21px;font-weight:800;white-space:nowrap;display:block;line-height:1.1}
+.cell small{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:16ch;margin-left:auto}
+.cell.hi{color:#fff}
+.cell.best{outline:3px solid var(--ink);outline-offset:1px}
+.cell.none .num{color:var(--mut);font-weight:500}
+.today{color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin-top:10px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:14px}
+.ticket{border:1px dashed var(--line);border-radius:8px;padding:14px 16px}
+.ticket ol{margin:6px 0 0;padding-left:1.2em}.ticket li{margin:4px 0}
+.ticket .tot{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);margin-top:8px;padding-top:8px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=search],input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px;width:100%}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+button{min-height:44px;border-radius:6px;border:1px solid var(--ink);background:var(--bg);padding:8px 14px;cursor:pointer;font-weight:600}
+button:hover{background:var(--panel)}
+button.pri{background:var(--ink);color:var(--bg)}
+button.sm{min-height:36px;min-width:36px;padding:0 8px}
+button.x{border:0;background:none;min-width:40px;padding:0;color:var(--mut);font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 14px 0 10px;min-height:44px;cursor:pointer;background:var(--bg);font-size:15px}
+.chip input{width:20px;height:20px;margin:0;accent-color:var(--red)}
+.chip:has(input:checked){border-color:var(--ink);font-weight:600}
+.chip small{color:var(--mut);font-weight:400}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.items{list-style:none;margin:10px 0 0;padding:0}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.items .nm{font-size:15px;line-height:1.25}.items .nm small{display:block;color:var(--mut);font-size:13px}
+.qty{display:flex;align-items:center;gap:4px}.qty span{min-width:2ch;text-align:center;font-weight:600}
+.res{list-style:none;margin:6px 0 0;padding:0;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.res:empty{display:none}
+.res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;font-weight:400;font-size:15px;line-height:1.3}
+.res small{color:var(--mut)}
+.tog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--red)}
+.pp th,.pp td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:14px;white-space:nowrap}
+.pp th:first-child,.pp td:first-child{text-align:left;white-space:normal;min-width:12em}
+.pp thead th{font-weight:600;color:var(--mut)}
+.pp td.min{color:var(--ok);font-weight:600}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;border-radius:3px;padding:0 5px;margin-left:4px}
+.pr td,.pr th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+.pr thead th{color:var(--mut);font-weight:600}
+.pr input{width:110px;min-height:40px}
+.st{display:inline-block;border-radius:3px;padding:0 6px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.st.ok{color:var(--ok)}.st.warn{color:var(--red)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:100px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.toast{font-size:14px;color:var(--mut);min-height:1.4em}
+a{color:inherit}
+.hint{background:var(--panel);border-bottom:1px solid var(--line);padding-top:14px;padding-bottom:14px}
+.hint .in{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.hint p{margin:0;max-width:70ch}
+.vacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid currentColor;font-size:16px;background:transparent;color:inherit}
+.btn.dark{background:var(--yink);color:var(--yel);border-color:var(--yink)}
+.btn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}.btn.dark:hover{background:var(--yink);opacity:.9}
+.vnear{font-size:15px;margin:12px 0 0;max-width:52ch}
+.vnear button{min-height:36px;padding:2px 10px;margin-left:4px;background:transparent;border-color:currentColor;color:inherit}
+.glos{margin:10px 0 14px;max-width:80ch}
+.glos dl{margin:0 0 6px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px}
+.glos dt{font-weight:600}.glos dd{margin:0;color:var(--mut)}
+@media(max-width:600px){.glos dl{grid-template-columns:minmax(0,1fr)}.glos dd{margin-bottom:6px}}
+.old{color:var(--red);font-weight:600}
+#setup{scroll-margin-top:12px}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols .panel:nth-child(2){grid-row:span 2}}
+@media(max-width:700px){.vg,.cols{grid-template-columns:minmax(0,1fr)}.cols .panel:nth-child(2){grid-row:auto}}
+@media(max-width:600px){header.band{padding-top:18px;padding-bottom:16px}h1{font-size:27px}#dataline{font-size:14px}.hint p{font-size:15px;line-height:1.45}.hint .btn{min-height:40px;padding:6px 14px}.wk td{min-width:80px}.cell{padding:4px 5px}.cell .num{font-size:17px}.cell small{font-size:12px}.pr thead{display:none}.pr tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.pr td{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:no-preference){.cell.best{animation:pop .5s ease-out}@keyframes pop{from{transform:scale(.9)}to{transform:scale(1)}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+ <h1>¿Dónde, qué día y con qué tarjeta conviene hacer la compra?</h1>
+ <p class="sub" id="dataline">Cargando precios oficiales…</p>
+</div></header>
+
+<div class="band hint" id="hint" hidden><div class="in">
+ <p><b>Esto es un ejemplo.</b> Usamos una compra típica y cuatro bancos comunes. Marcá tus bancos y armá tu lista: la cuenta se rehace sola y queda guardada en este teléfono.</p>
+ <a class="btn" href="#setup" id="go">Armar mi compra</a>
+</div></div>
+
+<section class="band verdict" aria-live="polite"><div class="in vg">
+ <div><span class="stamp" id="vstamp">Calculando</span><div class="big" id="vbig">…</div><p class="vtxt" id="vtxt">Estamos bajando los precios de hoy. Tarda unos segundos.</p><p class="vnear" id="vnear"></p>
+  <div class="vacts"><a class="btn dark" id="wa" target="_blank" rel="noopener" hidden>Mandarlo por WhatsApp</a><a class="btn" href="#setup">Cambiar mi lista y bancos</a></div></div>
+ <div class="facts" id="facts"></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Tu compra, día por día</h2>
+ <p class="sub" style="margin:0 0 12px">Lo que pagarías en cada súper, ya con la mejor promo de tus bancos. Cuanto más rojo, más ahorrás.</p>
+ <div class="scroll"><table class="wk" id="wk"></table></div>
+ <div class="legend"><span>Recuadro: la opción más barata.</span><span id="todayl"></span></div>
+</div></section>
+
+<section class="band" id="setup" style="padding-top:0"><div class="in">
+ <h2>Tus datos</h2>
+ <p class="sub" style="margin:0 0 14px">Todo queda guardado solo en este teléfono o computadora. No hace falta cuenta.</p>
+ <div class="cols">
+ <div class="panel">
+  <h3>Tus súpers</h3>
+  <p class="note" style="margin-top:0">Elegí hasta 4 para comparar.</p>
+  <div class="chips" id="stores"></div>
+  <div class="row"><button data-geo>Ordenar por cercanía</button><span class="toast" id="geomsg"></span></div>
+ </div>
+ <div class="panel">
+  <h3>Tu lista</h3>
+  <label for="q" class="note" style="display:block;margin-top:0">Buscá cualquier producto: hay más de 14.000.</label>
+  <input type="search" id="q" placeholder="Ej.: yerba, leche, fideos" autocomplete="off">
+  <ul class="res" id="res"></ul>
+  <ul class="items" id="items"></ul>
+  <div class="row"><button id="preset">Cargar canasta típica</button><button id="clear">Vaciar</button></div>
+ </div>
+ <div class="panel">
+  <h3>Tus bancos y billeteras</h3>
+  <div class="chips" id="banks"></div>
+  <label class="tog"><input type="checkbox" id="modo"> Pago con QR desde la app de mi banco o MODO</label>
+  <label class="tog"><input type="checkbox" id="gond"> Contar las ofertas de góndola</label>
+  <p class="note">Nunca te pedimos números de tarjeta.</p>
+ </div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Si partís la compra en varias veces</h2>
+ <p class="sub">Los topes cortan el descuento. Pagando una parte con cada banco, o en distintas semanas, el ahorro rinde más.</p>
+ <div class="plan" id="plan"></div>
+</div></section>
+
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Precio de cada producto</h2>
+ <p class="sub" id="ppnote"></p>
+ <div class="scroll"><table class="pp" id="pp"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>Las promos y sus límites</h2>
+ <p class="sub">Las promos de MODO se leen solas de sus bases oficiales. Las demás las carga el equipo y dicen «sin confirmar» hasta que alguien lee las bases. Si ya usaste parte del tope este mes, anotalo y la cuenta se ajusta.</p>
+ <details class="glos"><summary>¿Qué significa cada cosa?</summary><dl>
+  <dt>Reintegro</dt><dd>Pagás el total en la caja y el banco te devuelve una parte después, en la tarjeta o la cuenta.</dd>
+  <dt>Descuento en caja</dt><dd>Te lo restan en el momento de pagar.</dd>
+  <dt>Tope</dt><dd>Lo máximo que te devuelven. Con 20 % y tope de $ 15.000, por encima de $ 75.000 de compra ya no ahorrás más.</dd>
+  <dt>Por banco</dt><dd>El tope se cuenta por separado en cada banco. Si tenés dos bancos adheridos, podés usar los dos topes.</dd>
+  <dt>Mínimo</dt><dd>La compra tiene que llegar a ese monto en un solo ticket para que valga la promo.</dd>
+  <dt>MODO</dt><dd>Es pagar con el QR de la caja desde la app de tu banco o desde la app MODO. Con la tarjeta de plástico no vale.</dd>
+  <dt>Oferta de góndola</dt><dd>Precio rebajado que pone el súper, para cualquiera, sin importar cómo pagues.</dd>
+ </dl></details>
+ <div class="scroll"><table class="pr" id="pr"></table></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="in">
+ <details><summary>Copia de seguridad de tu lista</summary><textarea id="bk" aria-label="Tus datos en texto"></textarea><div class="row"><button id="cp">Copiar</button><button id="ld">Cargar lo pegado</button><span class="toast" id="toast"></span></div></details>
+ <p class="note" id="legal">Precios: SEPA, Secretaría de Comercio de la Nación, licencia CC BY 4.0. Son los que informan las cadenas y pueden diferir de la góndola. Promos: bases publicadas por MODO y carga propia; confirmalas en la app de tu banco. No estamos afiliados a ningún súper ni banco. Los datos son orientativos y no son asesoramiento financiero.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$\u00a0'+Math.round(n).toLocaleString('es-AR');
+const kfmt=n=>n>=1e6?'$\u00a0'+(n/1e6).toLocaleString('es-AR',{maximumFractionDigits:2})+' M':fmt(n);
+const DAYS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const DAYL=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+const BANKS={bancor:'Bancor',nacion:'Nación',macro:'Macro',galicia:'Galicia',santander:'Santander',bbva:'BBVA',credicoop:'Credicoop',ciudad:'Ciudad',icbc:'ICBC',supervielle:'Supervielle',hipotecario:'Hipotecario',comafi:'Comafi',patagonia:'Patagonia',naranja:'Naranja X',mp:'Mercado Pago',cencopay:'CencoPay',sol:'Banco del Sol',uala:'Ualá',brubank:'Brubank',santafe:'Santa Fe',entrerios:'Entre Ríos',sanjuan:'San Juan',santacruz:'Santa Cruz',columbia:'Columbia',montemar:'Montemar',yoy:'YOY',buepp:'Buepp',provincia:'Provincia'};
+const PRESET=[['Leche entera 1 L','7790742448309',8,['7790742192301','7798338290028']],['Yerba mate 1 kg','7790387013610',2,['7790387015317','7793704000928']],['Aceite de girasol 1,5 L','7790272001029',1,['7792180001665','7790060023684']],['Fideos 500 g','7790070336217',4,['7790070336316','7790070336149']],['Arroz largo fino 1 kg','7790070431448',2,['7790070431486','7791120031557']],['Azúcar 1 kg','7792540250450',2,['7798174970016']],['Harina 000 1 kg','7790070562258',2,['7790199000013']],['Pan lactal','7793890258769',2,[]],['Puré de tomate 520 g','7790580146115',4,['7790580138868']],['Dulce de leche 400 g','7790742067005',1,['7794820902936']],['Yogur firme 190 g','7791337007864',6,['7791337007246']],['Huevos x6','7798075740046',2,[]],['Gaseosa 2,25 L','7790895001000',4,['7790895001017']],['Galletitas dulces','7622201385255',4,[]],['Café molido 500 g','7790550000164',1,[]],['Mate cocido x25','7790387800050',2,['7790070508805']],['Papel higiénico x4','7790250016182',3,[]],['Jabón para ropa 3 kg','7791290792074',1,['7791290792104','7791290792036']],['Detergente 750 ml','7790990003046',1,[]]].map(([n,e,q,alt])=>({n,e,q,alt}));
+const DEF={stores:['carrefour_hiper','disco','vea','laanonima'],banks:['bancor','macro','naranja','mp'],items:PRESET,modo:true,gond:true,usado:{},guia:true};
+let S,D=null,PR=[],P=new Map(),T=new Map(),near={},here=null;
+const clone=o=>JSON.parse(JSON.stringify(o));
+try{S=Object.assign(clone(DEF),JSON.parse(localStorage.getItem('changuito')||'null')||{})}catch(e){S=clone(DEF)}
+const save=()=>{try{localStorage.setItem('changuito',JSON.stringify(S))}catch(e){}$('bk').value=JSON.stringify(S)};
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const tc=s=>{s=String(s||'').trim();return s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s.(/-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):s};
+const nice=s=>{s=String(s||'').toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=new Date();const td=(today.getDay()+6)%7;
+const nextDate=d=>{const add=(d-td+7)%7;return new Date(today.getFullYear(),today.getMonth(),today.getDate()+add)};
+const dlabel=d=>{const add=(d-td+7)%7,n=nextDate(d);return add===0?'hoy':add===1?'mañana':n.getDate()+'/'+(n.getMonth()+1)};
+const when=d=>{const a=(d-td+7)%7;return a===0?'hoy '+DAYL[d]:a===1?'mañana '+DAYL[d]:'el '+DAYL[d]+' '+dlabel(d)};
+const kmTo=x=>{if(!here||x.lat==null)return Infinity;const r=Math.PI/180,q=Math.sin((x.lat-here.a)*r/2)**2+Math.cos(here.a*r)*Math.cos(x.lat*r)*Math.sin((x.lon-here.o)*r/2)**2;return 12742*Math.asin(Math.sqrt(q))};
+const nearest=s=>{let b=null,k=Infinity;for(const x of T.get(s)?.sucursales||[]){const d=kmTo(x);if(d<k){k=d;b=x}}return b&&{x:b,k}};
+const km1=k=>k.toLocaleString('es-AR',{maximumFractionDigits:1})+' km';
+const stores=()=>S.stores.filter(s=>T.has(s));
+const sname=s=>T.get(s)?.nombre||s;
+
+function unit(it,s){
+ for(const e of [it.e,...(it.alt||[])]){const p=P.get(e);const v=p?.p?.[s];if(v){let u=v,of=null;const o=p.o?.[s];if(S.gond&&o&&it.q>=o[1]&&o[0]<v){u=o[0];of=o[2]}return {u,l:v,of,sub:e!==it.e}}}
+ return null;
+}
+function basket(s){
+ let tot=0,miss=0,sub=0,gsav=0;
+ for(const it of S.items){const r=unit(it,s);if(r){tot+=r.u*it.q;if(r.sub)sub++;if(r.of)gsav+=(r.l-r.u)*it.q}else{const others=stores().map(x=>unit(it,x)).filter(Boolean).map(r=>r.u).sort((a,b)=>a-b);if(others.length){tot+=others[others.length>>1]*it.q}miss++}}
+ return {tot,miss,sub,gsav};
+}
+const usado=(p,b)=>+(S.usado[p.id+'|'+b]||0);
+function promosFor(s,d,date){
+ const g=T.get(s)?.grupo;const iso=ymd(date);
+ return PR.filter(p=>p.grupos.includes(g)&&p.dias.includes(d)&&(!p.hasta||iso<=p.hasta)&&(!p.desde||iso>=p.desde)&&(S.modo||!/MODO/.test(p.medio||'')));
+}
+function bestDay(s,d){
+ const B=basket(s).tot,date=nextDate(d);let best={sav:0,p:null,b:null,falta:null};
+ for(const p of promosFor(s,d,date))for(const b of p.bancos.filter(b=>S.banks.includes(b))){
+  if(B<(p.minimo||0)){const f=p.minimo-B;if(!best.falta||f<best.falta.f)best.falta={f,p};continue}
+  const cap=p.tope?Math.max(0,p.tope-usado(p,b)):Infinity;const sav=Math.min(B*p.pct/100,cap);
+  if(sav>best.sav)best={...best,sav,p,b};
+ }
+ return {s,d,B,net:B-best.sav,...best};
+}
+function plan(s){
+ const B=basket(s).tot;let rest=B,sav=0;const steps=[];const g=T.get(s)?.grupo;
+ const pairs=[];for(const p of PR.filter(p=>p.grupos.includes(g)&&(S.modo||!/MODO/.test(p.medio||''))))for(const b of p.bancos.filter(b=>S.banks.includes(b)))pairs.push({p,b});
+ pairs.sort((x,y)=>y.p.pct-x.p.pct);
+ const usedCap=new Map();
+ for(const {p,b} of pairs){
+  const d=p.dias.filter(x=>!p.hasta||ymd(nextDate(x))<=p.hasta).sort((x,y)=>(x-td+7)%7-(y-td+7)%7)[0];if(d==null)continue;
+  const key=p.id+'|'+b;
+  const reps=p.tope_por==='mes'||!p.tope_por?1:4;
+  for(let k=0;k<reps&&rest>0;k++){
+   const capLeft=p.tope?Math.max(0,p.tope-usado(p,b)-(usedCap.get(key)||0)):Infinity;if(capLeft<=0)break;
+   let amt=Math.min(rest,capLeft/(p.pct/100));const mn=p.minimo||0;
+   if(amt<mn){if(rest>=mn)amt=mn;else break}
+   if(amt<1000)break;
+   const sv=Math.min(amt*p.pct/100,capLeft);usedCap.set(key,(usedCap.get(key)||0)+sv);
+   steps.push({p,b,d,amt,sv,wk:reps>1?k+1:0});sav+=sv;rest-=amt;
+  }
+ }
+ if(rest>.5)steps.push({p:null,amt:rest,sv:0});
+ return {s,B,sav,net:B-sav,steps};
+}
+
+function compute(){
+ const st=stores();
+ if(!D||!st.length||!S.items.length){$('vbig').textContent='—';$('vstamp').textContent='Faltan datos';$('vtxt').textContent=!D?'Cargando…':!st.length?'Elegí al menos un súper.':'Agregá productos a tu lista.';$('facts').innerHTML='';$('vnear').textContent='';$('wa').hidden=true;$('wk').innerHTML='';$('plan').innerHTML='';$('pp').innerHTML='';return}
+ const all=[];for(const s of st)for(let d=0;d<7;d++)all.push(bestDay(s,d));
+ const ahead=d=>(d-td+7)%7;const best=all.reduce((a,r)=>r.net<a.net-.5||(Math.abs(r.net-a.net)<=.5&&ahead(r.d)<ahead(a.d))?r:a,all[0]),worst=all.reduce((a,r)=>r.net>a.net?r:a,all[0]);
+ const maxPct=Math.max(1e-4,...all.map(r=>r.B?r.sav/r.B:0));
+ let h='<thead><tr><th scope="col" style="text-align:left">Día</th>'+st.map(s=>`<th scope="col">${esc(sname(s))}</th>`).join('')+'</tr></thead><tbody>';
+ for(let d=0;d<7;d++){
+  h+=`<tr><th scope="row"${d===td?' class="today"':''}>${DAYS[d]}<small>${esc(dlabel(d))}</small></th>`;
+  for(const s of st){const r=all.find(x=>x.s===s&&x.d===d);const hv=r.sav?(.12+(r.sav/r.B/maxPct)*.78):0;
+   const lab=r.p?'−'+fmt(r.sav)+' '+(BANKS[r.b]||r.b):r.falta?'faltan '+fmt(r.falta.f)+' p/ promo':'sin promo tuya';
+   h+=`<td><div class="cell${r.sav?'':' none'}${hv>.5?' hi':''}${r===best?' best':''}" style="--h:${hv.toFixed(3)}"><span class="num">${kfmt(r.net)}</span><small title="${esc(lab)}">${esc(lab)}</small></div></td>`}
+  h+='</tr>'}
+ $('wk').innerHTML=h+'</tbody>';
+ $('todayl').textContent='En rojo: hoy, '+DAYL[td]+'.';
+ const bk=basket(best.s);
+ $('vbig').textContent=fmt(best.net);
+ $('vstamp').textContent=sname(best.s)+(best.p?' · '+DAYL[best.d]:'');
+ $('vtxt').innerHTML=best.p?`Comprá en <b>${esc(sname(best.s))}</b> <b>${esc(when(best.d))}</b> pagando con <b>${esc(BANKS[best.b]||best.b)}</b>${/MODO/.test(best.p.medio||'')?' por QR (MODO)':''}. ${best.p.tipo==='reintegro'?`Pagás ${esc(fmt(best.B))} y te devuelven ${esc(fmt(best.sav))}${best.p.acredita_dias?' en hasta '+best.p.acredita_dias+' días':''}.`:`Te descuentan ${esc(fmt(best.sav))} en la caja.`}`:`Con tus bancos no hay promo que gane: <b>${esc(sname(best.s))}</b> es el más barato para tu lista, cualquier día.`;
+ const nb=nearest(best.s);
+ $('vnear').innerHTML=nb?`Te queda más cerca: <b>${esc(tc(nb.x.n))}</b>, ${esc(tc(nb.x.dir))} (${esc(km1(nb.k))}). <a href="https://www.google.com/maps/search/?api=1&amp;query=${nb.x.lat},${nb.x.lon}" target="_blank" rel="noopener">Ver en el mapa</a>`:`¿Cuál sucursal te queda más cerca? <button data-geo>Usar mi ubicación</button>`;
+ const url=location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname)?' '+location.origin+location.pathname:'';
+ const wa=$('wa');wa.hidden=false;wa.href='https://wa.me/?text='+encodeURIComponent(`La compra del súper me sale ${fmt(best.net)}. ${$('vtxt').textContent} (Changuito, con precios oficiales)${url}`);
+ const plans=st.map(plan).sort((a,b)=>a.net-b.net);
+ $('facts').innerHTML=[['Ahorrás con la promo',fmt(best.sav)],['Frente a la opción más cara',fmt(worst.net-best.net)],['Partiendo la compra',fmt(plans[0].net)],['Ofertas de góndola incluidas',fmt(bk.gsav)]].map(([a,b])=>`<div><span>${esc(a)}</span><strong>${esc(b)}</strong></div>`).join('');
+ $('plan').innerHTML=plans.map((p,i)=>`<div class="ticket"><h3>${esc(sname(p.s))}${i===0?' <span class="stamp" style="font-size:13px;margin:0 0 0 6px">Más barato</span>':''}</h3>${p.steps.some(x=>x.p)?`<ol>${p.steps.map(x=>x.p?`<li><b>${DAYL[x.d]}${x.wk?' (semana '+x.wk+')':''}</b> con ${esc(BANKS[x.b]||x.b)}: pagá ${esc(fmt(x.amt))} y ahorrás ${esc(fmt(x.sv))}</li>`:`<li>El resto, ${esc(fmt(x.amt))}, cualquier día</li>`).join('')}</ol>`:'<p class="note">Ninguna promo de tus bancos acá.</p>'}<div class="tot"><span>Lista ${esc(fmt(p.B))}</span><span class="num" style="font-size:20px">${esc(fmt(p.net))}</span></div></div>`).join('');
+ // per product table
+ let mins=0;
+ let t='<thead><tr><th>Producto</th><th>Cant.</th>'+st.map(s=>`<th>${esc(sname(s))}</th>`).join('')+'</tr></thead><tbody>';
+ for(const it of S.items){const rs=st.map(s=>unit(it,s));const lo=Math.min(...rs.filter(Boolean).map(r=>r.u));if(isFinite(lo))mins+=lo*it.q;
+  t+=`<tr><td>${esc(it.n||nice(P.get(it.e)?.d))}</td><td>${it.q}</td>`+rs.map(r=>r?`<td class="${r.u===lo?'min':''}">${esc(fmt(r.u))}${r.of?`<span class="tag" title="${esc(r.of)}">oferta</span>`:''}${r.sub?' *':''}</td>`:'<td style="color:var(--mut)">no hay</td>').join('')+'</tr>'}
+ t+='<tr><td><b>Total de la lista</b></td><td></td>'+st.map(s=>{const b=basket(s);return `<td><b>${esc(fmt(b.tot))}</b>${b.miss?`<br><small>${b.miss} estimado${b.miss>1?'s':''}</small>`:''}</td>`}).join('')+'</tr></tbody>';
+ $('pp').innerHTML=t;
+ $('ppnote').textContent=`En verde, el más barato. Comprando cada cosa donde está más barata (varios viajes) pagarías ${fmt(mins)}. * = otra marca equivalente, porque esa no estaba. Precio por unidad, sin promos bancarias.`;
+}
+function renderSetup(){
+ const counts=Object.fromEntries([...T.values()].map(t=>[t.id,t.sucursales.length]));
+ const order=[...T.keys()].sort((a,b)=>(near[a]??1e9)-(near[b]??1e9));
+ $('stores').innerHTML=order.map(id=>`<label class="chip"><input type="checkbox" id="st-${id}" data-store="${id}"${S.stores.includes(id)?' checked':''}>${esc(sname(id))} <small>${near[id]!=null&&isFinite(near[id])?esc(km1(near[id])):counts[id]+' suc.'}</small></label>`).join('');
+ const used=new Set(PR.flatMap(p=>p.bancos));
+ $('banks').innerHTML=Object.entries(BANKS).sort((a,b)=>used.has(b[0])-used.has(a[0])).map(([k,v])=>`<label class="chip"><input type="checkbox" id="bk-${k}" data-bank="${k}"${S.banks.includes(k)?' checked':''}>${esc(v)}</label>`).join('');
+ $('modo').checked=S.modo;$('gond').checked=S.gond;
+ renderItems();renderPromos();
+}
+function renderItems(){
+ $('items').innerHTML=S.items.map((it,i)=>{const p=P.get(it.e);return `<li><span class="nm">${esc(it.n||nice(p?.d)||it.e)}<small>${esc(p?nice(p.m):'sin precio hoy')}</small></span><span class="qty"><button class="sm" data-dq="${i}" data-v="-1" aria-label="Uno menos">−</button><span>${it.q}</span><button class="sm" data-dq="${i}" data-v="1" aria-label="Uno más">+</button></span><button class="x" data-del="${i}" aria-label="Quitar">×</button></li>`}).join('')||'<li class="note">Tu lista está vacía. Buscá un producto o cargá la canasta típica.</li>';
+}
+function renderPromos(){
+ const st=stores().map(s=>T.get(s).grupo);
+ const rows=PR.filter(p=>p.grupos.some(g=>st.includes(g)));
+ $('pr').innerHTML='<thead><tr><th>Promo</th><th>Días</th><th>Tope</th><th>Mínimo</th><th>Cómo pagar</th><th>Estado</th><th>Ya usé este mes</th></tr></thead><tbody>'+(rows.map(p=>{const mine=p.bancos.filter(b=>S.banks.includes(b));return `<tr><td><b>${esc(p.nombre)}</b><br><small>${mine.length?'Con '+esc(mine.map(b=>BANKS[b]||b).join(', ')):'Ninguno de tus bancos'} · vence ${esc((p.hasta||'').split('-').reverse().join('/'))}</small></td><td>${p.dias.map(d=>DAYS[d]).join(', ')}</td><td>${p.tope?esc(fmt(p.tope))+' por '+esc(p.tope_por||'mes')+(p.tope_por_banco?', por banco':''):'sin tope'}${p.tope_estimado?' <span class="st warn">estimado</span>':''}</td><td>${p.minimo?esc(fmt(p.minimo)):'—'}</td><td>${esc(p.medio||'')}${p.tipo==='reintegro'?'<br><small>Reintegro'+(p.acredita_dias?' en hasta '+p.acredita_dias+' días':'')+'</small>':''}</td><td><span class="st ${p.estado==='automatica'||p.estado==='verificada'?'ok':'warn'}">${p.estado==='automatica'?'bases oficiales':esc(p.estado)}</span>${p.fuente&&/^https:\/\//.test(p.fuente)?`<br><a href="${esc(p.fuente)}">fuente</a>`:''}</td><td>${mine.map(b=>`<label class="note" style="display:block;margin:0 0 4px">${esc(BANKS[b]||b)}<input type="number" min="0" step="500" inputmode="numeric" id="us-${esc(p.id)}-${b}" data-us="${esc(p.id)}|${b}" value="${usado(p,b)||''}" placeholder="$ 0"></label>`).join('')||'—'}</td></tr>`}).join('')||'<tr><td colspan="7" class="note">No hay promos cargadas para estos súpers.</td></tr>')+'</tbody>';
+}
+function search(q){
+ const w=norm(q).split(/\s+/).filter(Boolean);if(!w.length||!D){$('res').innerHTML='';return}
+ const out=[];for(const p of D.productos){const t=norm(p.d+' '+p.m);if(w.every(x=>t.includes(x))){out.push(p);if(out.length>=30)break}}
+ $('res').innerHTML=out.map(p=>{const v=Object.values(p.p);return `<li><button data-add="${esc(p.e)}">${esc(nice(p.d))}<br><small>${esc(nice(p.m))} · desde ${esc(fmt(Math.min(...v)))} · en ${v.length} súpers</small></button></li>`}).join('')||'<li class="note" style="padding:8px">No encontramos ese producto en los súpers de Córdoba.</li>';
+}
+const guiaOff=()=>{if(S.guia){S.guia=false;$('hint').hidden=true}};
+const all=()=>{guiaOff();save();compute()};
+document.addEventListener('change',e=>{const t=e.target,ds=t.dataset;
+ if(ds.store){if(t.checked){if(stores().length>=4){t.checked=false;$('geomsg').textContent='Máximo 4: sacá uno primero.';return}S.stores=[...S.stores.filter(s=>T.has(s)),ds.store]}else S.stores=S.stores.filter(s=>s!==ds.store);renderPromos();all()}
+ else if(ds.bank){S.banks=t.checked?[...S.banks,ds.bank]:S.banks.filter(b=>b!==ds.bank);renderPromos();all()}
+ else if(t.id==='modo'){S.modo=t.checked;all()}else if(t.id==='gond'){S.gond=t.checked;all()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')search(t.value);else if(t.dataset.us){if(+t.value>0)S.usado[t.dataset.us]=+t.value;else delete S.usado[t.dataset.us];all()}});
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#setup"]')){guiaOff();save()}const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+ if(ds.add){const ex=S.items.find(i=>i.e===ds.add);if(ex)ex.q++;else S.items.push({e:ds.add,q:1});$('q').value='';$('res').innerHTML='';renderItems();all();$('q').focus()}
+ else if(ds.dq!=null){const it=S.items[+ds.dq];it.q=Math.max(1,it.q+ +ds.v);renderItems();all()}
+ else if(ds.del!=null){S.items.splice(+ds.del,1);renderItems();all()}
+ else if(b.id==='preset'){S.items=clone(PRESET);renderItems();all()}
+ else if(b.id==='clear'){S.items=[];renderItems();all()}
+ else if(ds.geo!=null){const say=t=>{$('geomsg').textContent=t};if(!navigator.geolocation){say('Tu navegador no da la ubicación.');$('vnear').textContent='Tu navegador no da la ubicación.';return}say('Buscando…');b.disabled=true;navigator.geolocation.getCurrentPosition(pos=>{b.disabled=false;here={a:pos.coords.latitude,o:pos.coords.longitude};near={};for(const t of T.values())near[t.id]=Math.min(...t.sucursales.map(kmTo));say('Ordenados por la sucursal más cercana.');renderSetup();compute()},()=>{b.disabled=false;say('No se pudo usar tu ubicación.');$('vnear').textContent='No se pudo usar tu ubicación. Podés permitirla en el candado de la barra de direcciones.'},{timeout:10000})}
+ else if(b.id==='cp'){navigator.clipboard?.writeText($('bk').value).then(()=>$('toast').textContent='Copiado.',()=>{$('bk').select();$('toast').textContent='Seleccionado: copialo con Ctrl+C.'})}
+ else if(b.id==='ld'){try{const x=JSON.parse($('bk').value);if(!Array.isArray(x.items))throw 0;S=Object.assign(clone(DEF),x);renderSetup();all();$('toast').textContent='Listo.'}catch(err){$('toast').textContent='Ese texto no sirve como copia.'}}
+});
+async function getJSON(url,label){
+ const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);
+ if(!r.body)return r.json();
+ const rd=r.body.getReader();const parts=[];let n=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('dataline').textContent=`Cargando ${label}… ${(n/1048576).toLocaleString('es-AR',{maximumFractionDigits:1})} MB`}
+ return JSON.parse(await new Blob(parts).text());
+}
+(async()=>{
+ try{
+  const [pre,pro]=await Promise.all([getJSON('data/precios.json','precios oficiales'),getJSON('data/promos.json','promos')]);
+  D=pre;PR=pro.promos||[];for(const p of D.productos)P.set(p.e,p);for(const t of D.tiendas)T.set(t.id,t);
+  const f=(D.fecha||'').split('-').reverse().join('/');
+  const dias=Math.floor((new Date(ymd(today)+'T00:00')-new Date((D.fecha||ymd(today))+'T00:00'))/864e5);
+  $('dataline').innerHTML=esc(`Precios oficiales del ${f} · ${D.productos.length.toLocaleString('es-AR')} productos · ${D.tiendas.reduce((a,t)=>a+t.sucursales.length,0)} sucursales de ${D.region} · promos revisadas el ${(pro.actualizado||'').split('-').reverse().join('/')}`)+(dias>3?` <span class="old">Ojo: los precios son de hace ${dias} días, pueden haber cambiado.</span>`:'');
+  if(S.guia)$('hint').hidden=false;
+  renderSetup();save();compute();
+ }catch(err){$('dataline').textContent='No pudimos cargar los precios. Probá de nuevo en un rato.';$('vtxt').textContent='Sin datos por ahora.'}
+})();
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>

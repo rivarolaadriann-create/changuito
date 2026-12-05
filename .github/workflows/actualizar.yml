@@ -1,0 +1,30 @@
+name: Actualizar precios y promos
+
+on:
+  schedule:
+    - cron: "43 11 * * *"   # todos los días, 08:43 hora de Argentina
+  workflow_dispatch:        # también se puede correr a mano
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bajar precios oficiales y promos
+        run: bash pipeline/actualizar.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deploy
+        uses: actions/deploy-pages@v4

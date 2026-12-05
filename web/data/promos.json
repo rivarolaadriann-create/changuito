@@ -1,0 +1,322 @@
+{
+ "actualizado": "2026-12-05",
+ "promos": [
+  {
+   "id": "modo-superdia-noviembre26",
+   "fuente": "https://www.modo.com.ar/promos/superdia-noviembre26",
+   "nombre": "20% en DIA",
+   "medio": "MODO (QR o botón de pago) con tarjeta de crédito, débito o prepaga",
+   "canal": "presencial y online",
+   "tipo": "reintegro",
+   "revisar": [],
+   "grupos": [
+    "dia"
+   ],
+   "pct": 20,
+   "tope": 20000,
+   "tope_por": "mes",
+   "tope_por_banco": true,
+   "minimo": 35000,
+   "dias": [
+    4,
+    5
+   ],
+   "desde": "2026-11-01",
+   "hasta": "2026-12-31",
+   "bancos": [
+    "bancor",
+    "bbva",
+    "buepp",
+    "ciudad",
+    "columbia",
+    "comafi",
+    "credicoop",
+    "entrerios",
+    "galicia",
+    "hipotecario",
+    "icbc",
+    "macro",
+    "montemar",
+    "nacion",
+    "sanjuan",
+    "santacruz",
+    "santafe",
+    "santander",
+    "supervielle",
+    "yoy"
+   ],
+   "acredita_dias": 30,
+   "acumulable": true,
+   "verificado": "2026-12-05",
+   "estado": "automatica"
+  },
+  {
+   "id": "modo-vea-noviembre26",
+   "fuente": "https://www.modo.com.ar/promos/vea-noviembre26",
+   "nombre": "20% en Vea",
+   "medio": "MODO (QR o botón de pago) con tarjeta de crédito, débito o prepaga",
+   "canal": "presencial y online",
+   "tipo": "reintegro",
+   "revisar": [],
+   "grupos": [
+    "vea"
+   ],
+   "pct": 20,
+   "tope": 25000,
+   "tope_por": "mes",
+   "tope_por_banco": true,
+   "minimo": 100000,
+   "dias": [
+    4
+   ],
+   "desde": "2026-11-01",
+   "hasta": "2026-12-31",
+   "bancos": [
+    "bancor",
+    "bbva",
+    "buepp",
+    "ciudad",
+    "columbia",
+    "comafi",
+    "credicoop",
+    "entrerios",
+    "galicia",
+    "hipotecario",
+    "icbc",
+    "macro",
+    "montemar",
+    "nacion",
+    "sanjuan",
+    "santacruz",
+    "santafe",
+    "santander",
+    "supervielle",
+    "yoy"
+   ],
+   "acredita_dias": 30,
+   "acumulable": true,
+   "verificado": "2026-12-05",
+   "estado": "automatica"
+  },
+  {
+   "id": "modo-disco-noviembre26",
+   "fuente": "https://www.modo.com.ar/promos/disco-noviembre26",
+   "nombre": "20% en Disco",
+   "medio": "MODO (QR o botón de pago) con tarjeta de crédito, débito o prepaga",
+   "canal": "presencial y online",
+   "tipo": "reintegro",
+   "revisar": [],
+   "grupos": [
+    "disco"
+   ],
+   "pct": 20,
+   "tope": 25000,
+   "tope_por": "mes",
+   "tope_por_banco": true,
+   "minimo": 100000,
+   "dias": [
+    4,
+    5
+   ],
+   "desde": "2026-11-01",
+   "hasta": "2026-12-31",
+   "bancos": [
+    "bancor",
+    "bbva",
+    "buepp",
+    "ciudad",
+    "columbia",
+    "comafi",
+    "credicoop",
+    "entrerios",
+    "galicia",
+    "hipotecario",
+    "icbc",
+    "macro",
+    "montemar",
+    "nacion",
+    "sanjuan",
+    "santacruz",
+    "santafe",
+    "santander",
+    "supervielle",
+    "yoy"
+   ],
+   "acredita_dias": 30,
+   "acumulable": true,
+   "verificado": "2026-12-05",
+   "estado": "automatica"
+  },
+  {
+   "id": "modo-laanonima-noviembre26",
+   "fuente": "https://www.modo.com.ar/promos/laanonima-noviembre26",
+   "nombre": "20% en La Anónima",
+   "medio": "MODO (QR o botón de pago) con tarjeta de crédito, débito o prepaga",
+   "canal": "presencial y online",
+   "tipo": "reintegro",
+   "revisar": [],
+   "grupos": [
+    "laanonima"
+   ],
+   "pct": 20,
+   "tope": 15000,
+   "tope_por": "mes",
+   "tope_por_banco": true,
+   "minimo": 50000,
+   "dias": [
+    4,
+    5
+   ],
+   "desde": "2026-11-01",
+   "hasta": "2026-12-31",
+   "bancos": [
+    "bancor",
+    "bbva",
+    "buepp",
+    "ciudad",
+    "columbia",
+    "comafi",
+    "credicoop",
+    "entrerios",
+    "galicia",
+    "hipotecario",
+    "icbc",
+    "macro",
+    "nacion",
+    "sanjuan",
+    "santacruz",
+    "santafe",
+    "santander",
+    "supervielle",
+    "yoy"
+   ],
+   "acredita_dias": 30,
+   "acumulable": false,
+   "verificado": "2026-12-05",
+   "estado": "automatica"
+  },
+  {
+   "id": "modo-changomas-noviembre26",
+   "fuente": "https://www.modo.com.ar/promos/changomas-noviembre26",
+   "nombre": "20% en ChangoMás",
+   "medio": "MODO (QR o botón de pago) con tarjeta de crédito, débito o prepaga",
+   "canal": "presencial y online",
+   "tipo": "reintegro",
+   "revisar": [],
+   "grupos": [
+    "changomas"
+   ],
+   "pct": 20,
+   "tope": 25000,
+   "tope_por": "mes",
+   "tope_por_banco": true,
+   "minimo": 75000,
+   "dias": [
+    0
+   ],
+   "desde": "2026-11-01",
+   "hasta": "2026-12-31",
+   "bancos": [
+    "bancor",
+    "bbva",
+    "buepp",
+    "ciudad",
+    "columbia",
+    "comafi",
+    "credicoop",
+    "entrerios",
+    "galicia",
+    "hipotecario",
+    "icbc",
+    "macro",
+    "nacion",
+    "sanjuan",
+    "santacruz",
+    "santafe",
+    "santander",
+    "supervielle",
+    "yoy"
+   ],
+   "acredita_dias": 30,
+   "acumulable": true,
+   "verificado": "2026-12-05",
+   "estado": "automatica"
+  },
+  {
+   "id": "man-disco-cencopay-lun",
+   "nombre": "25% en Disco con CencoPay CuentaCrédito",
+   "grupos": [
+    "disco"
+   ],
+   "dias": [
+    0
+   ],
+   "bancos": [
+    "cencopay"
+   ],
+   "pct": 25,
+   "tope": 15000,
+   "tope_por": "mes",
+   "tope_por_banco": false,
+   "minimo": 0,
+   "tipo": "reintegro",
+   "medio": "CencoPay CuentaCrédito, solo en sucursal",
+   "canal": "presencial",
+   "hasta": "2026-12-31",
+   "estado": "sin confirmar",
+   "fuente": "https://www.convi.ar/promos-bancarias/lunes",
+   "verificado": "2026-12-05"
+  },
+  {
+   "id": "man-disco-cencopay-mie",
+   "nombre": "20% en Disco con CencoPay Crédito",
+   "grupos": [
+    "disco"
+   ],
+   "dias": [
+    2
+   ],
+   "bancos": [
+    "cencopay"
+   ],
+   "pct": 20,
+   "tope": null,
+   "tope_por": null,
+   "tope_por_banco": false,
+   "minimo": 0,
+   "tipo": "descuento en caja",
+   "medio": "Tarjeta de crédito CencoPay",
+   "canal": "presencial",
+   "hasta": "2026-12-31",
+   "estado": "sin confirmar",
+   "fuente": "https://www.convi.ar/promos-bancarias/miercoles",
+   "verificado": "2026-12-05"
+  },
+  {
+   "id": "man-carrefour-macro-mie",
+   "nombre": "25% en Carrefour con Macro Platinum",
+   "grupos": [
+    "carrefour"
+   ],
+   "dias": [
+    2
+   ],
+   "bancos": [
+    "macro"
+   ],
+   "pct": 25,
+   "tope": 15000,
+   "tope_por": "mes",
+   "tope_por_banco": false,
+   "minimo": 0,
+   "tipo": "reintegro",
+   "medio": "Tarjeta de crédito Macro Platinum",
+   "canal": "presencial",
+   "hasta": "2026-12-31",
+   "estado": "sin confirmar",
+   "tope_estimado": true,
+   "fuente": "https://www.sitioandino.com.ar/economia/promociones-bancarias-enero-2026-descuentos-supermercados-indumentaria-y-combustible-n5715056",
+   "verificado": "2026-12-05"
+  }
+ ]
+}

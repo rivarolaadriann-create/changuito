@@ -1,0 +1,8 @@
+{
+ "nota": "Promos cargadas a mano por el equipo. 'estado': 'verificada' solo cuando alguien leyó las bases oficiales; si no, 'sin confirmar'. Revisar cada lunes.",
+ "promos": [
+  {"id": "man-disco-cencopay-lun", "nombre": "25% en Disco con CencoPay CuentaCrédito", "grupos": ["disco"], "dias": [0], "bancos": ["cencopay"], "pct": 25, "tope": 15000, "tope_por": "mes", "tope_por_banco": false, "minimo": 0, "tipo": "reintegro", "medio": "CencoPay CuentaCrédito, solo en sucursal", "canal": "presencial", "hasta": "2026-12-31", "estado": "sin confirmar", "fuente": "https://www.convi.ar/promos-bancarias/lunes", "verificado": "2026-12-05"},
+  {"id": "man-disco-cencopay-mie", "nombre": "20% en Disco con CencoPay Crédito", "grupos": ["disco"], "dias": [2], "bancos": ["cencopay"], "pct": 20, "tope": null, "tope_por": null, "tope_por_banco": false, "minimo": 0, "tipo": "descuento en caja", "medio": "Tarjeta de crédito CencoPay", "canal": "presencial", "hasta": "2026-12-31", "estado": "sin confirmar", "fuente": "https://www.convi.ar/promos-bancarias/miercoles", "verificado": "2026-12-05"},
+  {"id": "man-carrefour-macro-mie", "nombre": "25% en Carrefour con Macro Platinum", "grupos": ["carrefour"], "dias": [2], "bancos": ["macro"], "pct": 25, "tope": 15000, "tope_por": "mes", "tope_por_banco": false, "minimo": 0, "tipo": "reintegro", "medio": "Tarjeta de crédito Macro Platinum", "canal": "presencial", "hasta": "2026-12-31", "estado": "sin confirmar", "tope_estimado": true, "fuente": "https://www.sitioandino.com.ar/economia/promociones-bancarias-enero-2026-descuentos-supermercados-indumentaria-y-combustible-n5715056", "verificado": "2026-12-05"}
+ ]
+}
