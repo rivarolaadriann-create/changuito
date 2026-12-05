@@ -384,14 +384,14 @@ function dlg(modo,msg=''){
  if(modo==='entrar'||modo==='consent'){
   const e=modo==='entrar';
   h+=`<h2 id="dlgt">${e?'Guardá tus bancos y tu lista':'Antes de seguir'}</h2>
-  <p class="note" style="margin:0">${e?'Con una cuenta gratis ves tus promos en cualquier teléfono o computadora. No hace falta contraseña: te mandamos un código por email.':'Para guardar tus datos en tu cuenta necesitamos que aceptes cómo los cuidamos.'}</p>${TRUST}
+  <p class="note" style="margin:0">${e?'Con una cuenta gratis ves tus promos en cualquier teléfono o computadora. No hace falta contraseña: te mandamos un email para entrar.':'Para guardar tus datos en tu cuenta necesitamos que aceptes cómo los cuidamos.'}</p>${TRUST}
   ${e?`<label class="field" for="em">Tu email<input type="email" id="em" autocomplete="email" placeholder="nombre@ejemplo.com" value="${esc(pendEmail)}"></label>`:''}
   <label class="tog"><input type="checkbox" id="acepto"> <span>Leí y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a></span></label>
   <label class="tog"><input type="checkbox" id="avisos"${S.avisos?' checked':''}> <span>Avisame por email cuando empiece una promo de mis bancos <small class="note">(opcional)</small></span></label>
   <p class="err" id="derr" role="alert"></p>
-  <div class="row" style="margin-top:2px">${e?'<button class="pri" data-enviar>Mandarme el código</button>'+(CFG.google?'<button data-google>Entrar con Google</button>':''):'<button class="pri" data-aceptar>Aceptar y guardar</button>'}<button class="link" data-cerrar>${e?'Seguir sin cuenta':'Ahora no'}</button></div>`;
+  <div class="row" style="margin-top:2px">${e?'<button class="pri" data-enviar>'+(CFG.codigoEnEmail?'Mandarme el código':'Mandarme el email para entrar')+'</button>'+(CFG.google?'<button data-google>Entrar con Google</button>':''):'<button class="pri" data-aceptar>Aceptar y guardar</button>'}<button class="link" data-cerrar>${e?'Seguir sin cuenta':'Ahora no'}</button></div>`;
  }else if(modo==='codigo'){
-  h+=`<h2 id="dlgt">Revisá tu email</h2><p style="margin:0">Te mandamos un código a <b>${esc(pendEmail)}</b>. Escribilo acá, o tocá el enlace que viene en el email.</p>
+  h+=`<h2 id="dlgt">Revisá tu email</h2><p style="margin:0">${CFG.codigoEnEmail?`Te mandamos un código a <b>${esc(pendEmail)}</b>. Escribilo acá, o tocá el enlace que viene en el email.`:`Te mandamos un email a <b>${esc(pendEmail)}</b>. Abrilo en este mismo teléfono o computadora y tocá el enlace para entrar. Si el email trae un código de números, también podés escribirlo acá.`}</p>
   <label class="field" for="cod">Código<input id="cod" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="······"></label>
   <p class="err" id="derr" role="alert"></p>
   <div class="row" style="margin-top:2px"><button class="pri" data-verificar>Entrar</button><button class="link" data-otro>Usar otro email</button></div>

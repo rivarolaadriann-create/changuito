@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "43 11 * * *"   # todos los días, 08:43 hora de Argentina
   workflow_dispatch:        # también se puede correr a mano
+  push:
+    branches: [main]        # y cada vez que se sube un cambio
 
 permissions:
   contents: read
